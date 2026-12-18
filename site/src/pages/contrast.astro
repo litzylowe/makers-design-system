@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import res from '../data/contrast.json';
+---
+<Base title="Contrast report" current="contrast">
+  <span class="eyebrow">Quality</span>
+  <h1>Contrast report</h1>
+  <p>{res.filter((r) => r.pass).length} of {res.length} pairings pass. Generated from <code>tokens/contrast.json</code>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Theme</th><th>Pairing</th><th>Ratio</th><th>Minimum</th><th>Result</th></tr></thead>
+    <tbody>
+      {res.map((r) => (
+        <tr>
+          <td>{r.mode}</td>
+          <td><code>{r.fg}</code> on <code>{r.bg}</code></td>
+          <td>{r.ratio.toFixed(2)}</td>
+          <td>{r.min}</td>
+          <td class={r.pass ? 'pass' : 'fail'}>{r.pass ? 'Pass' : 'Fail'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+</Base>

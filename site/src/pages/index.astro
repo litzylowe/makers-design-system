@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import tokens from '../data/tokens.json';
+import contrast from '../data/contrast.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (s: string) => `${base}/${s}/`;
+const total = tokens.tokens.length;
+const passing = contrast.filter((r) => r.pass).length;
+const audience = ['Designers', 'Web developers', 'Native developers', 'AI assistants, through the MCP'];
+const cards = [
+  ['reference', 'Token library', 'Every token with its reference chain and its light and dark values. Search, filter, click to copy.'],
+  ['tokens', 'Token tiers', 'Global, brand, platform, theme, semantic and component, and the rule for what may point at what.'],
+  ['theming', 'Theming', 'Light and dark from the same semantic tokens. Only the theme tier changes.'],
+  ['accessibility', 'Accessibility', 'Every text pairing is checked against WCAG contrast at build time.'],
+  ['components', 'Components', 'Button and Badge, built from component tokens only.'],
+  ['governance', 'Governance', 'Versions, a changelog and a deprecation rule.'],
+];
+---
+<Base title="Makers" current="" landing>
+  <section class="hero">
+    <h1>Makers<br /><em>Design System</em></h1>
+    <p class="lead">A small design system built to show how the pieces fit together. Tokens in one source of truth, a build that writes files for web, iOS and Android, two components, and this reference site.</p>
+    <div class="actions">
+      <a class="btn primary" href={href('reference')}>Browse tokens</a>
+      <a class="btn" href={href('tokens')}>How tokens work</a>
+    </div>
+    <div class="who">
+      <strong>Who it is for</strong>
+      <ul>{audience.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>See tokens on a real screen</h2>
+    <p>Every colour, size and corner on this card comes from a token. Switch the theme in the header and the card follows.</p>
+    <div class="demo-card">
+      <div>
+        <span class="chip">New</span>
+        <h3>Settings</h3>
+        <p>Choose how Makers looks on this device.</p>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="d-btn primary">Save</button>
+        <button type="button" class="d-btn secondary">Cancel</button>
+      </div>
+      <p class="chain"><code>component.button.primary.background</code> &rarr; <code>color.background.primary</code> &rarr; <code>theme.primary.default</code> &rarr; <code>brand.clay.500</code></p>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="At a glance">
+    <div><b>{total}</b><span>tokens</span></div>
+    <div><b>2</b><span>themes, light and dark</span></div>
+    <div><b>{passing} of {contrast.length}</b><span>contrast checks pass</span></div>
+  </section>
+
+  <section>
+    <h2>What is here</h2>
+    <div class="cards">
+      {cards.map(([slug, label, text]) => (
+        <a class="card" href={href(slug)}><h3>{label}</h3><p>{text}</p></a>
+      ))}
+    </div>
+  </section>
+</Base>

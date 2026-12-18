@@ -26,8 +26,9 @@ Tokens live as JSON under `tokens/`, in five tiers. A token may only reference a
 ```bash
 npm install
 npm run build   # checks, then writes dist/
-npm run site    # writes the reference site to site/
-npm run serve   # serves site/ on port 4173
+npm run site    # builds the Astro reference site into site/dist/
+npm run site:dev  # runs the site with live reload
+npm run serve   # previews the built site
 npm test
 ```
 
@@ -38,4 +39,4 @@ npm test
 
 ## Docs
 
-Source is in `docs/`. The site is built from it. See also `CONTRIBUTING.md` and `CHANGELOG.md`.
+Source is in `docs/`. The Astro project in `site/` reads it, along with `dist/tokens.json`. Install its packages once with `npm ci --prefix site`. See also `CONTRIBUTING.md` and `CHANGELOG.md`.

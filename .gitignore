@@ -4,4 +4,7 @@ node_modules/
 .env.*
 *.log
 dist/
-site/
+site/.astro/
+site/src/styles/makers.css
+site/public/makers-web.js
+site/src/data/

@@ -1,0 +1,25 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const live = existsSync(new URL('../../public/makers-web.js', import.meta.url));
+---
+<Base title="Preview" current="preview">
+  {live && <script slot="head" type="module" src={`${base}/makers-web.js`}></script>}
+  <span class="eyebrow">Components</span>
+  <h1>Live preview</h1>
+  {live ? (
+    <>
+      <h2>Button</h2>
+      <div class="demo"><makers-button>Save</makers-button><makers-button variant="secondary">Cancel</makers-button><makers-button disabled>Unavailable</makers-button></div>
+      <h2>Badge</h2>
+      <div class="demo"><makers-badge>New</makers-badge><makers-badge variant="secondary">Beta</makers-badge><makers-badge variant="neutral">Draft</makers-badge></div>
+      <h2>Dark theme</h2>
+      <div class="demo" data-theme="dark" style="background:var(--makers-color-background-page)"><makers-button>Save</makers-button><makers-button variant="secondary">Cancel</makers-button><makers-badge>New</makers-badge><makers-badge variant="secondary">Beta</makers-badge><makers-badge variant="neutral">Draft</makers-badge></div>
+      <p>Use the toggle to switch the whole page.</p>
+    </>
+  ) : (
+    <p>Build the web package next to this repository to see live components here.</p>
+  )}
+</Base>
