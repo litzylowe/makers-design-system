@@ -3,30 +3,75 @@ import Base from '../layouts/Base.astro';
 import data from '../data/tokens.json';
 
 const catalogue = data.tokens;
-const tiers = [['global', 'Global'], ['brand', 'Brand'], ['platform', 'Platform (web values)'], ['theme', 'Theme'], ['semantic', 'Semantic'], ['component', 'Component']];
+const tiers = [['global', 'Global'], ['brand', 'Brand'], ['platform', 'Platform'], ['theme', 'Theme'], ['semantic', 'Semantic'], ['component', 'Component']];
+const types = [...new Set(catalogue.map((t) => t.type))];
+const count = (f) => catalogue.filter(f).length;
 ---
-<Base title="Token reference" current="reference">
-  <h1>Token reference</h1>
-  <p>Every token with its reference and its light and dark values. Platform values shown are for web. Deprecated tokens are struck through.</p>
+<Base title="Token library" current="reference">
+  <span class="eyebrow">Design tokens</span>
+  <h1>Token library</h1>
+  <p>Every token, with the token it points to and its light and dark values. Search, narrow by tier or type, and click a name to copy it. Platform values are for web. Deprecated tokens are struck through.</p>
+
+  <div class="filters" id="filters">
+    <input type="search" id="q" placeholder="Search by name or description" aria-label="Search tokens" />
+    <div class="chips" role="group" aria-label="Tier">
+      <button type="button" class="chip-btn on" data-k="tier" data-v="">All tiers <span>{catalogue.length}</span></button>
+      {tiers.map(([k, l]) => <button type="button" class="chip-btn" data-k="tier" data-v={k}>{l} <span>{count((t) => t.tier === k)}</span></button>)}
+    </div>
+    <div class="chips" role="group" aria-label="Type">
+      <button type="button" class="chip-btn on" data-k="type" data-v="">All types</button>
+      {types.map((ty) => <button type="button" class="chip-btn" data-k="type" data-v={ty}>{ty} <span>{count((t) => t.type === ty)}</span></button>)}
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+  </div>
+
   {tiers.map(([tier, label]) => (
-    <>
-      <h2 id={tier}>{label}</h2>
-      <table>
-        <thead><tr><th>Token</th><th>Points to</th><th>Light</th><th>Dark</th><th>Notes</th></tr></thead>
-        <tbody>
-          {catalogue.filter((t) => t.tier === tier).map((t) => (
-            <tr>
-              <td><code class={t.deprecated ? 'dep' : ''}>{t.path}</code>{t.deprecated && <span class="tag">deprecated</span>}</td>
-              <td>{t.ref && <code>{t.ref}</code>}</td>
-              <td>{t.type === 'color' && <span class="sw" style={`background:${t.values.light}`}></span>}{String(t.values.light)}</td>
-              <td>{t.values.dark !== t.values.light
-                ? <><>{t.type === 'color' && <span class="sw" style={`background:${t.values.dark}`}></span>}</>{String(t.values.dark)}</>
-                : <span style="color:var(--makers-color-text-muted)">same</span>}</td>
-              <td>{t.description}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
+    <section class="tier" data-tier={tier}>
+      <h2 id={tier}>{label} <small>{count((t) => t.tier === tier)}</small></h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Preview</th><th>Token</th><th>Light</th><th>Dark</th><th>Points to</th><th>Description</th></tr></thead>
+          <tbody>
+            {catalogue.filter((t) => t.tier === tier).map((t) => (
+              <tr data-tier={t.tier} data-type={t.type} data-text={`${t.path} ${t.description} ${t.ref ?? ''}`.toLowerCase()}>
+                <td>{t.type === 'color' && <span class="sw big" style={`background:${t.values.light}`}></span>}</td>
+                <td>
+                  <button type="button" class={`copy ${t.deprecated ? 'dep' : ''}`} data-copy={t.path} title="Copy token name"><code>{t.path}</code></button>
+                  {t.deprecated && <span class="tag">deprecated</span>}
+                </td>
+                <td>{String(t.values.light)}</td>
+                <td>{t.values.dark !== t.values.light ? String(t.values.dark) : <span class="muted">same</span>}</td>
+                <td>{t.ref && <code>{t.ref}</code>}</td>
+                <td>{t.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   ))}
+
+  <script is:inline>
+    const rows = [...document.querySelectorAll('tbody tr')];
+    const state = { tier: '', type: '', q: '' };
+    const result = document.getElementById('result');
+    function apply() {
+      let n = 0;
+      rows.forEach((r) => {
+        const ok = (!state.tier || r.dataset.tier === state.tier) && (!state.type || r.dataset.type === state.type) && (!state.q || r.dataset.text.includes(state.q));
+        r.hidden = !ok; if (ok) n++;
+      });
+      document.querySelectorAll('section.tier').forEach((s) => { s.hidden = !s.querySelector('tbody tr:not([hidden])'); });
+      result.textContent = n === rows.length ? '' : n + ' of ' + rows.length + ' tokens shown';
+    }
+    document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+    document.querySelectorAll('.chip-btn').forEach((b) => b.addEventListener('click', () => {
+      state[b.dataset.k] = b.dataset.v;
+      document.querySelectorAll('.chip-btn[data-k="' + b.dataset.k + '"]').forEach((o) => o.classList.toggle('on', o === b));
+      apply();
+    }));
+    document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.querySelector('code'); const o = t.textContent; t.textContent = 'Copied'; setTimeout(() => (t.textContent = o), 900); } catch {}
+    }));
+  </script>
 </Base>

@@ -1,18 +1,23 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { groupOf } from '../nav';
 
 export async function getStaticPaths() {
-  const docs = await getCollection('docs');
-  return docs.map((entry) => ({
-    params: { slug: entry.id === 'index' ? undefined : entry.id },
-    props: { entry },
-  }));
+  const docs = (await getCollection('docs')).filter((e) => e.id !== 'index');
+  return docs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const title = entry.body?.match(/^# (.+)$/m)?.[1] ?? entry.id;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-<Base title={title} current={entry.id === 'index' ? '' : entry.id}>
+<Base title={title} current={entry.id}>
+  <span class="eyebrow">{groupOf(entry.id)}</span>
   <Content />
+  {toc.length > 0 && (
+    <ul slot="toc">
+      {toc.map((h) => <li class={h.depth === 3 ? 'sub' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+    </ul>
+  )}
 </Base>

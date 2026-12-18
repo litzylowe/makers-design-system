@@ -7,7 +7,8 @@ const live = existsSync(new URL('../../public/makers-web.js', import.meta.url));
 ---
 <Base title="Preview" current="preview">
   {live && <script slot="head" type="module" src={`${base}/makers-web.js`}></script>}
-  <h1>Components preview</h1>
+  <span class="eyebrow">Components</span>
+  <h1>Live preview</h1>
   {live ? (
     <>
       <h2>Button</h2>

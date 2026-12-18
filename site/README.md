@@ -10,3 +10,5 @@ npm run site             # static build into site/dist/
 ```
 
 `scripts/prepare-site.mjs` copies the generated files in before each run. Those copies are not committed. The live component preview needs `makers-design-system-web` built next to this repository.
+
+Search uses Pagefind. The index is built after the site, so search works in `npm run site` output and in preview, not in `site:dev`.

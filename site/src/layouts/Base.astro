@@ -1,13 +1,15 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque';
 import '../styles/makers.css';
 import '../styles/site.css';
-const { title, current } = Astro.props;
+import { groups, groupOf } from '../nav';
+
+const { title, current, landing = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const nav = [
-  ['', 'Overview'], ['tokens', 'Token tiers'], ['reference', 'Token reference'],
-  ['theming', 'Theming'], ['accessibility', 'Accessibility'], ['contrast', 'Contrast report'],
-  ['components', 'Components'], ['preview', 'Preview'], ['governance', 'Governance'],
-];
+const href = (slug: string) => `${base}/${slug ? slug + '/' : ''}`;
+const repo = 'https://github.com/litzylowe';
+const hasToc = Astro.slots.has('toc');
 ---
 <!doctype html>
 <html lang="en">
@@ -17,26 +19,114 @@ const nav = [
     <title>{title} | Makers</title>
     <script is:inline>
       const s = localStorage.getItem('makers-theme');
-      if (s) document.documentElement.dataset.theme = s;
+      if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
     </script>
     <slot name="head" />
   </head>
-  <body>
-    <nav>
-      <strong>Makers</strong>
-      {nav.map(([slug, label]) => (
-        <a href={`${base}/${slug ? slug + '/' : ''}`} aria-current={slug === current ? 'page' : undefined}>{label}</a>
-      ))}
-    </nav>
-    <main><slot /></main>
-    <button class="toggle" id="t" type="button">Toggle theme</button>
-    <script is:inline>
-      document.getElementById('t').onclick = () => {
-        const r = document.documentElement;
-        const dark = (r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-        r.dataset.theme = dark ? 'light' : 'dark';
-        localStorage.setItem('makers-theme', r.dataset.theme);
-      };
+  <body class={landing ? 'landing' : ''}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <button class="icon-btn" id="navtoggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="side">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 3v12" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <a class="brand" href={href('')}><span class="mark" aria-hidden="true"><i></i><i></i></span>Makers</a>
+      <button class="search-btn" id="searchopen" type="button" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <label class="theme-select">
+        <span>Theme</span>
+        <select id="theme">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="shell">
+      <nav class="side" id="side" aria-label="Main">
+        {groups.map((g) => (
+          <details open={g.label === groupOf(current)}>
+            <summary>{g.label}</summary>
+            <ul>
+              {g.items.map(([slug, label]) => (
+                <li><a href={href(slug)} aria-current={slug === current ? 'page' : undefined}>{label}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </nav>
+      <main id="main" data-pagefind-body>
+        <div class={hasToc ? 'with-toc' : 'plain'}>
+          <article class="prose"><slot /></article>
+          {hasToc && <aside class="toc" aria-label="On this page" data-pagefind-ignore><h2>On this page</h2><slot name="toc" /></aside>}
+        </div>
+      </main>
+    </div>
+
+    <footer class="foot" data-pagefind-ignore>
+      <div class="cols">
+        <div><h2>Reference</h2><ul>
+          <li><a href={href('reference')}>Token library</a></li>
+          <li><a href={href('tokens')}>Token tiers</a></li>
+          <li><a href={href('contrast')}>Contrast report</a></li>
+        </ul></div>
+        <div><h2>Guides</h2><ul>
+          <li><a href={href('theming')}>Theming</a></li>
+          <li><a href={href('accessibility')}>Accessibility</a></li>
+          <li><a href={href('governance')}>Governance</a></li>
+        </ul></div>
+        <div><h2>Source</h2><ul>
+          <li><a href={`${repo}/makers-design-system`}>Design system</a></li>
+          <li><a href={`${repo}/makers-design-system-mcp`}>MCP server</a></li>
+          <li><a href={`${repo}/makers-design-system-web`}>Web components</a></li>
+        </ul></div>
+      </div>
+      <p>Makers is a personal project and is not taking outside contributions right now.</p>
+    </footer>
+
+    <dialog id="searchdlg" aria-label="Search">
+      <div class="dlg-head"><strong>Search</strong><button type="button" class="icon-btn" id="searchclose" aria-label="Close search">&times;</button></div>
+      <div id="search"></div>
+      <p class="dlg-note" id="searchnote" hidden>Search is built with the site. Run <code>npm run site</code> and preview the result to try it.</p>
+    </dialog>
+
+    <script is:inline define:vars={{ base }}>
+      const root = document.documentElement;
+      // Theme
+      const sel = document.getElementById('theme');
+      const saved = localStorage.getItem('makers-theme');
+      sel.value = saved === 'light' || saved === 'dark' ? saved : 'auto';
+      sel.addEventListener('change', () => {
+        if (sel.value === 'auto') { delete root.dataset.theme; localStorage.removeItem('makers-theme'); }
+        else { root.dataset.theme = sel.value; localStorage.setItem('makers-theme', sel.value); }
+      });
+      // Side navigation on small screens
+      const tg = document.getElementById('navtoggle');
+      tg.addEventListener('click', () => {
+        const open = document.body.classList.toggle('nav-open');
+        tg.setAttribute('aria-expanded', String(open));
+      });
+      // Search
+      const dlg = document.getElementById('searchdlg');
+      let ready = false;
+      async function openSearch() {
+        dlg.showModal();
+        if (ready) return;
+        ready = true;
+        try {
+          const css = document.createElement('link');
+          css.rel = 'stylesheet'; css.href = base + '/pagefind/pagefind-ui.css'; document.head.append(css);
+          await new Promise((res, rej) => { const s = document.createElement('script'); s.src = base + '/pagefind/pagefind-ui.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
+          new PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false });
+          setTimeout(() => dlg.querySelector('input')?.focus(), 50);
+        } catch (e) { document.getElementById('searchnote').hidden = false; }
+      }
+      document.getElementById('searchopen').addEventListener('click', openSearch);
+      document.getElementById('searchclose').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
     </script>
   </body>
 </html>

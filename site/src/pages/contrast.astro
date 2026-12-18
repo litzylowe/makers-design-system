@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import res from '../data/contrast.json';
 ---
 <Base title="Contrast report" current="contrast">
+  <span class="eyebrow">Quality</span>
   <h1>Contrast report</h1>
   <p>{res.filter((r) => r.pass).length} of {res.length} pairings pass. Generated from <code>tokens/contrast.json</code>.</p>
-  <table>
+  <div class="tablewrap"><table>
     <thead><tr><th>Theme</th><th>Pairing</th><th>Ratio</th><th>Minimum</th><th>Result</th></tr></thead>
     <tbody>
       {res.map((r) => (
@@ -18,5 +19,5 @@ import res from '../data/contrast.json';
         </tr>
       ))}
     </tbody>
-  </table>
+  </table></div>
 </Base>
