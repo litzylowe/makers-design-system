@@ -1,0 +1,42 @@
+---
+import '../styles/makers.css';
+import '../styles/site.css';
+const { title, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  ['', 'Overview'], ['tokens', 'Token tiers'], ['reference', 'Token reference'],
+  ['theming', 'Theming'], ['accessibility', 'Accessibility'], ['contrast', 'Contrast report'],
+  ['components', 'Components'], ['preview', 'Preview'], ['governance', 'Governance'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} | Makers</title>
+    <script is:inline>
+      const s = localStorage.getItem('makers-theme');
+      if (s) document.documentElement.dataset.theme = s;
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <nav>
+      <strong>Makers</strong>
+      {nav.map(([slug, label]) => (
+        <a href={`${base}/${slug ? slug + '/' : ''}`} aria-current={slug === current ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+    <main><slot /></main>
+    <button class="toggle" id="t" type="button">Toggle theme</button>
+    <script is:inline>
+      document.getElementById('t').onclick = () => {
+        const r = document.documentElement;
+        const dark = (r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+        r.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('makers-theme', r.dataset.theme);
+      };
+    </script>
+  </body>
+</html>

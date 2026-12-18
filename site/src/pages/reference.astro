@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/tokens.json';
+
+const catalogue = data.tokens;
+const tiers = [['global', 'Global'], ['brand', 'Brand'], ['platform', 'Platform (web values)'], ['theme', 'Theme'], ['semantic', 'Semantic'], ['component', 'Component']];
+---
+<Base title="Token reference" current="reference">
+  <h1>Token reference</h1>
+  <p>Every token with its reference and its light and dark values. Platform values shown are for web. Deprecated tokens are struck through.</p>
+  {tiers.map(([tier, label]) => (
+    <>
+      <h2 id={tier}>{label}</h2>
+      <table>
+        <thead><tr><th>Token</th><th>Points to</th><th>Light</th><th>Dark</th><th>Notes</th></tr></thead>
+        <tbody>
+          {catalogue.filter((t) => t.tier === tier).map((t) => (
+            <tr>
+              <td><code class={t.deprecated ? 'dep' : ''}>{t.path}</code>{t.deprecated && <span class="tag">deprecated</span>}</td>
+              <td>{t.ref && <code>{t.ref}</code>}</td>
+              <td>{t.type === 'color' && <span class="sw" style={`background:${t.values.light}`}></span>}{String(t.values.light)}</td>
+              <td>{t.values.dark !== t.values.light
+                ? <><>{t.type === 'color' && <span class="sw" style={`background:${t.values.dark}`}></span>}</>{String(t.values.dark)}</>
+                : <span style="color:var(--makers-color-text-muted)">same</span>}</td>
+              <td>{t.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+</Base>

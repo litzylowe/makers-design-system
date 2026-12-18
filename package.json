@@ -7,13 +7,13 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check-governance.mjs && node scripts/check-contrast.mjs",
-    "site": "node scripts/build-site.mjs",
-    "serve": "npx --yes http-server site -p 4173 -c-1",
+    "site": "node scripts/prepare-site.mjs && npm --prefix site run build",
+    "serve": "npm --prefix site run preview",
     "test": "node --test test/*.test.mjs",
-    "all": "npm run build && npm run site && npm test"
+    "all": "npm run build && npm run site && npm test",
+    "site:dev": "node scripts/prepare-site.mjs && npm --prefix site run dev"
   },
-  "devDependencies": {
-    "marked": "^18.0.0"
-  },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
