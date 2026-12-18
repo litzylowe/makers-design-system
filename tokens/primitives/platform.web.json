@@ -1,0 +1,13 @@
+{
+  "platform": {
+    "$description": "Values that differ by platform. The build loads the file for the platform it is building.",
+    "font-family": {
+      "$type": "fontFamily",
+      "sans": { "$value": "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" }
+    },
+    "control": {
+      "$type": "dimension",
+      "min-height": { "$value": 40, "$description": "Smallest comfortable control height on this platform." }
+    }
+  }
+}

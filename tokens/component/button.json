@@ -1,0 +1,27 @@
+{
+  "component": {
+    "button": {
+      "$description": "Tokens for the Button component. They reference semantic tokens only.",
+      "primary": {
+        "$type": "color",
+        "background": { "$value": "{color.background.primary}" },
+        "background-hover": { "$value": "{color.background.primary-strong}" },
+        "text": { "$value": "{color.text.on-primary}" }
+      },
+      "secondary": {
+        "$type": "color",
+        "background": { "$value": "{color.background.secondary}" },
+        "background-hover": { "$value": "{color.background.secondary-strong}" },
+        "text": { "$value": "{color.text.on-secondary}" }
+      },
+      "min-height": { "$type": "dimension", "$value": "{platform.control.min-height}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.inset.default}" },
+      "gap": { "$type": "dimension", "$value": "{space.inline.tight}" },
+      "radius": { "$type": "dimension", "$value": "{radius.control}" },
+      "font-size": { "$type": "dimension", "$value": "{font.size.label}" },
+      "font-weight": { "$type": "fontWeight", "$value": "{font.weight.label}" },
+      "focus-ring": { "$type": "color", "$value": "{color.border.focus}" },
+      "transition": { "$type": "duration", "$value": "{motion.quick}" }
+    }
+  }
+}

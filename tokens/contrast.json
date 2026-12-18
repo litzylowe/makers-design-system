@@ -1,0 +1,17 @@
+{
+  "$description": "Colour pairings that must meet WCAG 2.2 contrast in every theme. 4.5 for text, 3 for non-text.",
+  "pairs": [
+    { "fg": "color.text.default", "bg": "color.background.page", "min": 4.5 },
+    { "fg": "color.text.default", "bg": "color.background.surface", "min": 4.5 },
+    { "fg": "color.text.muted", "bg": "color.background.page", "min": 4.5 },
+    { "fg": "color.text.muted", "bg": "color.background.surface", "min": 4.5 },
+    { "fg": "color.text.on-primary", "bg": "color.background.primary", "min": 4.5 },
+    { "fg": "color.text.on-primary", "bg": "color.background.primary-strong", "min": 4.5 },
+    { "fg": "color.text.on-secondary", "bg": "color.background.secondary", "min": 4.5 },
+    { "fg": "color.text.on-secondary", "bg": "color.background.secondary-strong", "min": 4.5 },
+    { "fg": "color.text.on-primary-subtle", "bg": "color.background.primary-subtle", "min": 4.5 },
+    { "fg": "color.text.on-secondary-subtle", "bg": "color.background.secondary-subtle", "min": 4.5 },
+    { "fg": "color.border.focus", "bg": "color.background.page", "min": 3 },
+    { "fg": "color.border.strong", "bg": "color.background.page", "min": 3 }
+  ]
+}

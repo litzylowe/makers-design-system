@@ -1,0 +1,19 @@
+{
+  "name": "makers-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Makers design system: tokens, build pipeline and reference site.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-governance.mjs && node scripts/check-contrast.mjs",
+    "site": "node scripts/build-site.mjs",
+    "serve": "npx --yes http-server site -p 4173 -c-1",
+    "test": "node --test test/*.test.mjs",
+    "all": "npm run build && npm run site && npm test"
+  },
+  "devDependencies": {
+    "marked": "^18.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

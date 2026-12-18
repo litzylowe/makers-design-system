@@ -1,0 +1,28 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "body": { "$value": "{platform.font-family.sans}", "$description": "The text face on this platform." }
+    },
+    "size": {
+      "$type": "dimension",
+      "caption": { "$value": "{global.font-size.12}" },
+      "label": { "$value": "{global.font-size.14}" },
+      "body": { "$value": "{global.font-size.16}" },
+      "heading-sm": { "$value": "{global.font-size.20}" },
+      "heading-md": { "$value": "{global.font-size.24}" },
+      "heading-lg": { "$value": "{global.font-size.32}" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "body": { "$value": "{global.font-weight.regular}" },
+      "label": { "$value": "{global.font-weight.medium}" },
+      "heading": { "$value": "{global.font-weight.bold}" }
+    },
+    "line-height": {
+      "$type": "number",
+      "heading": { "$value": "{global.line-height.tight}" },
+      "body": { "$value": "{global.line-height.normal}" }
+    }
+  }
+}

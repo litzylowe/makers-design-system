@@ -1,0 +1,30 @@
+{
+  "space": {
+    "$type": "dimension",
+    "inline": {
+      "tight": { "$value": "{global.space.2}", "$description": "Gap between an icon and its label." },
+      "default": { "$value": "{global.space.4}", "$description": "Gap between items in a row." }
+    },
+    "stack": {
+      "tight": { "$value": "{global.space.2}", "$description": "Gap between closely related lines." },
+      "default": { "$value": "{global.space.4}", "$description": "Gap between blocks in a column." },
+      "loose": { "$value": "{global.space.8}", "$description": "Gap between sections." }
+    },
+    "inset": {
+      "tight": { "$value": "{global.space.1}", "$description": "Small padding for compact tags." },
+      "snug": { "$value": "{global.space.3}", "$description": "Padding inside compact elements such as badges." },
+      "default": { "$value": "{global.space.4}", "$description": "Padding inside cards and panels." }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "{global.radius.md}", "$description": "Buttons and inputs." },
+    "container": { "$value": "{global.radius.md}", "$description": "Cards and panels." },
+    "tag": { "$value": "{global.radius.pill}", "$description": "Badges and chips." }
+  },
+  "motion": {
+    "$type": "duration",
+    "quick": { "$value": "{global.duration.fast}", "$description": "Hover and focus changes." },
+    "default": { "$value": "{global.duration.normal}", "$description": "Most transitions." }
+  }
+}

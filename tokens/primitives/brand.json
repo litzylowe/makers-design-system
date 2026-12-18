@@ -1,0 +1,23 @@
+{
+  "brand": {
+    "$description": "The Makers palette. Two ramps: clay (primary) and moss (secondary).",
+    "clay": {
+      "$type": "color",
+      "50": { "$value": "#FBF1ED" },
+      "100": { "$value": "#F5DDD2" },
+      "300": { "$value": "#E3A78F" },
+      "500": { "$value": "#B84A2E" },
+      "700": { "$value": "#8F3A24" },
+      "900": { "$value": "#4F1F12" }
+    },
+    "moss": {
+      "$type": "color",
+      "50": { "$value": "#EFF5EE" },
+      "100": { "$value": "#D8E7D5" },
+      "300": { "$value": "#9CC096" },
+      "500": { "$value": "#3F7A4A" },
+      "700": { "$value": "#2A5433" },
+      "900": { "$value": "#17301D" }
+    }
+  }
+}

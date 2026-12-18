@@ -1,0 +1,13 @@
+{
+  "platform": {
+    "$description": "Values that differ by platform. The build loads the file for the platform it is building.",
+    "font-family": {
+      "$type": "fontFamily",
+      "sans": { "$value": "Roboto" }
+    },
+    "control": {
+      "$type": "dimension",
+      "min-height": { "$value": 48, "$description": "Smallest comfortable control height on this platform." }
+    }
+  }
+}

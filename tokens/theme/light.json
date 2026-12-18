@@ -1,0 +1,63 @@
+{
+  "theme": {
+    "$type": "color",
+    "$description": "Light theme: maps the brand palette to roles.",
+    "primary": {
+      "subtle": {
+        "$value": "{brand.clay.50}"
+      },
+      "muted": {
+        "$value": "{brand.clay.100}"
+      },
+      "default": {
+        "$value": "{brand.clay.500}"
+      },
+      "strong": {
+        "$value": "{brand.clay.700}"
+      },
+      "contrast": {
+        "$value": "{global.color.white}"
+      }
+    },
+    "secondary": {
+      "subtle": {
+        "$value": "{brand.moss.50}"
+      },
+      "muted": {
+        "$value": "{brand.moss.100}"
+      },
+      "default": {
+        "$value": "{brand.moss.500}"
+      },
+      "strong": {
+        "$value": "{brand.moss.700}"
+      },
+      "contrast": {
+        "$value": "{global.color.white}"
+      }
+    },
+    "neutral": {
+      "page": {
+        "$value": "{global.color.grey.50}"
+      },
+      "surface": {
+        "$value": "{global.color.white}"
+      },
+      "raised": {
+        "$value": "{global.color.white}"
+      },
+      "border": {
+        "$value": "{global.color.grey.200}"
+      },
+      "border-strong": {
+        "$value": "{global.color.grey.600}"
+      },
+      "text": {
+        "$value": "{global.color.grey.900}"
+      },
+      "text-muted": {
+        "$value": "{global.color.grey.600}"
+      }
+    }
+  }
+}

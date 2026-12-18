@@ -1,0 +1,28 @@
+{
+  "component": {
+    "badge": {
+      "$description": "Tokens for the Badge component. They reference semantic tokens only.",
+      "primary": {
+        "$type": "color",
+        "background": { "$value": "{color.background.primary-subtle}" },
+        "text": { "$value": "{color.text.on-primary-subtle}" }
+      },
+      "secondary": {
+        "$type": "color",
+        "background": { "$value": "{color.background.secondary-subtle}" },
+        "text": { "$value": "{color.text.on-secondary-subtle}" }
+      },
+      "neutral": {
+        "$type": "color",
+        "background": { "$value": "{color.background.surface}" },
+        "text": { "$value": "{color.text.muted}" },
+        "border": { "$value": "{color.border.default}" }
+      },
+      "padding-inline": { "$type": "dimension", "$value": "{space.inset.snug}" },
+      "padding-block": { "$type": "dimension", "$value": "{space.inset.tight}" },
+      "radius": { "$type": "dimension", "$value": "{radius.tag}" },
+      "font-size": { "$type": "dimension", "$value": "{font.size.caption}" },
+      "font-weight": { "$type": "fontWeight", "$value": "{font.weight.label}" }
+    }
+  }
+}

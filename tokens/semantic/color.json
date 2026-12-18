@@ -1,0 +1,34 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": { "$value": "{theme.neutral.page}", "$description": "The base of every screen." },
+      "surface": { "$value": "{theme.neutral.surface}", "$description": "Cards and panels that sit on the page." },
+      "raised": { "$value": "{theme.neutral.raised}", "$description": "Menus and popovers above a surface." },
+      "primary": { "$value": "{theme.primary.default}", "$description": "Main action fill." },
+      "primary-strong": { "$value": "{theme.primary.strong}", "$description": "Hover and pressed state of the main action." },
+      "primary-subtle": { "$value": "{theme.primary.subtle}", "$description": "Quiet primary tint for badges and highlights." },
+      "secondary": { "$value": "{theme.secondary.default}", "$description": "Supporting action fill." },
+      "secondary-strong": { "$value": "{theme.secondary.strong}", "$description": "Hover and pressed state of the supporting action." },
+      "secondary-subtle": { "$value": "{theme.secondary.subtle}", "$description": "Quiet secondary tint for badges and highlights." }
+    },
+    "text": {
+      "default": { "$value": "{theme.neutral.text}", "$description": "Body copy and headings." },
+      "muted": { "$value": "{theme.neutral.text-muted}", "$description": "Secondary copy, captions and helper text." },
+      "subtle": {
+        "$value": "{theme.neutral.text-muted}",
+        "$description": "Use color.text.muted instead.",
+        "$deprecated": true
+      },
+      "on-primary": { "$value": "{theme.primary.contrast}", "$description": "Text on color.background.primary." },
+      "on-secondary": { "$value": "{theme.secondary.contrast}", "$description": "Text on color.background.secondary." },
+      "on-primary-subtle": { "$value": "{theme.primary.strong}", "$description": "Text on color.background.primary-subtle." },
+      "on-secondary-subtle": { "$value": "{theme.secondary.strong}", "$description": "Text on color.background.secondary-subtle." }
+    },
+    "border": {
+      "default": { "$value": "{theme.neutral.border}", "$description": "Dividers and card outlines." },
+      "strong": { "$value": "{theme.neutral.border-strong}", "$description": "Input outlines and emphasis." },
+      "focus": { "$value": "{theme.primary.default}", "$description": "Keyboard focus ring." }
+    }
+  }
+}

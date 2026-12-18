@@ -1,0 +1,61 @@
+{
+  "global": {
+    "color": {
+      "white": { "$type": "color", "$value": "#FFFFFF" },
+      "black": { "$type": "color", "$value": "#000000" },
+      "grey": {
+        "$type": "color",
+        "50": { "$value": "#F7F6F4" },
+        "100": { "$value": "#ECEAE6" },
+        "200": { "$value": "#D9D6D0" },
+        "400": { "$value": "#A09B93" },
+        "600": { "$value": "#66625B" },
+        "800": { "$value": "#2E2B27" },
+        "900": { "$value": "#1C1A17" }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "0": { "$value": 0 },
+      "1": { "$value": 4 },
+      "2": { "$value": 8 },
+      "3": { "$value": 12 },
+      "4": { "$value": 16 },
+      "6": { "$value": 24 },
+      "8": { "$value": 32 },
+      "12": { "$value": 48 }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": { "$value": 0 },
+      "sm": { "$value": 4 },
+      "md": { "$value": 8 },
+      "pill": { "$value": 999 }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "12": { "$value": 12 },
+      "14": { "$value": 14 },
+      "16": { "$value": 16 },
+      "20": { "$value": 20 },
+      "24": { "$value": 24 },
+      "32": { "$value": 32 }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "bold": { "$value": 700 }
+    },
+    "line-height": {
+      "$type": "number",
+      "tight": { "$value": 1.2 },
+      "normal": { "$value": 1.5 }
+    },
+    "duration": {
+      "$type": "duration",
+      "fast": { "$value": 120 },
+      "normal": { "$value": 200 }
+    }
+  }
+}
