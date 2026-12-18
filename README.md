@@ -2,6 +2,8 @@
 
 Design tokens, a build step, a reference site and the checks that keep them honest. Built as a personal project to show how a design system fits together.
 
+Makers is a personal project and is not taking outside contributions right now. Issues and pull requests are limited to the owner.
+
 ## How it works
 
 Tokens live as JSON under `tokens/`, in five tiers. A token may only reference a tier below it.

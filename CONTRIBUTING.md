@@ -1,5 +1,7 @@
 # Contributing
 
+Makers is a personal project and is not taking outside contributions right now. Issues and pull requests are limited to the owner. The steps below describe how changes are made by the owner.
+
 ## Changing a token
 
 1. Edit the JSON under `tokens/`. Put the value in the lowest tier that makes sense and point upward tiers at it.
